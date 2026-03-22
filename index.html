@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garuda Study Trackr</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'sparkle': 'sparkle 0.8s ease-out forwards',
+                        'pop': 'pop 0.4s cubic-bezier(0.26, 0.53, 0.74, 1.48) forwards',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                        'theme-pulse': 'theme-pulse 0.6s ease-out forwards',
+                        'success-flash': 'success-flash 0.6s ease-out forwards',
+                        'checkmark-bounce': 'checkmark-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+                    },
+                    keyframes: {
+                        shimmer: {
+                            '0%': { transform: 'translateX(-100%) skewX(-12deg)' },
+                            '100%': { transform: 'translateX(200%) skewX(-12deg)' }
+                        },
+                        'theme-pulse': {
+                            '0%': { opacity: '0', transform: 'scale(0.8)' },
+                            '50%': { opacity: '0.1' },
+                            '100%': { opacity: '0', transform: 'scale(1.2)' }
+                        },
+                        'success-flash': {
+                            '0%': { backgroundColor: 'transparent', boxShadow: '0 0 0 0 rgba(16, 185, 129, 0)' },
+                            '30%': { backgroundColor: 'rgba(16, 185, 129, 0.15)', boxShadow: '0 0 30px 10px rgba(16, 185, 129, 0.2)' },
+                            '100%': { backgroundColor: 'transparent', boxShadow: '0 0 0 0 rgba(16, 185, 129, 0)' }
+                        },
+                        'checkmark-bounce': {
+                            '0%': { transform: 'scale(0) rotate(-45deg)', opacity: '0' },
+                            '70%': { transform: 'scale(1.2) rotate(5deg)', opacity: '1' },
+                            '100%': { transform: 'scale(1) rotate(0deg)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Global Theme Transition */
+        *, *::before, *::after {
+            transition-property: background-color, border-color, color, text-decoration-color, fill, stroke, box-shadow;
+            transition-duration: 400ms;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: #f8fafc; /* Default light */
+        }
+
+        body.dark {
+            background-color: #020617; /* Default dark */
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Theme Switch Overlay Animation */
+        #theme-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            background: radial-gradient(circle, rgba(209, 18, 23, 0.1) 0%, transparent 70%);
+        }
+
+        .theme-pulse-active #theme-overlay {
+            animation: theme-pulse 0.6s ease-out forwards;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+
+        @keyframes sparkle {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.9); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .sparkle-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Theme Toggle Icon Animation */
+        .theme-icon-enter {
+            animation: theme-icon-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes theme-icon-in {
+            0% { transform: rotate(-90deg) scale(0); opacity: 0; }
+            100% { transform: rotate(0deg) scale(1); opacity: 1; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950">
+    <div id="theme-overlay"></div>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

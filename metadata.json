@@ -1,0 +1,7 @@
+{
+  "name": "Garuda Study Tracker",
+  "description": "A comprehensive board exam preparation tracker with subject-wise chapter checklists, progress visualization, and a countdown timer.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
